@@ -1,0 +1,122 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | LINKFORGE{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4 px-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Link Analytics</h2>
+            <p class="text-secondary mb-0">
+                Monitor your links and understand their performance.
+            </p>
+        </div>
+
+        <div class="d-flex gap-2 mt-3 mt-md-0">
+            <a href="/" class="btn btn-outline-secondary">Home</a>
+            <a href="/dashboard" class="btn btn-dark">Dashboard</a>
+            <button class="btn btn-primary" onclick="loadAnalytics()">
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <div id="analytics-error" class="alert alert-danger d-none"></div>
+
+    <!-- Summary Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Total Links</p>
+                    <h2 class="fw-bold mb-0" id="total-links">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Total Clicks</p>
+                    <h2 class="fw-bold mb-0" id="total-clicks">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Active Links</p>
+                    <h2 class="fw-bold text-success mb-0" id="active-links">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">Inactive Links</p>
+                    <h2 class="fw-bold text-danger mb-0" id="inactive-links">0</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Daily Click Chart -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Daily Click Activity</h5>
+                    <div style="height: 320px;">
+                        <canvas id="dailyClicksChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Top Links and Link Status -->
+    <div class="row g-4">
+
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Top Performing Links</h5>
+                    <div style="height: 320px;">
+                        <canvas id="topLinksChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Link Status</h5>
+                    <div style="height: 320px;">
+                        <canvas id="linkStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="text-secondary small text-end mt-4 mb-0" id="last-updated">
+        Loading analytics...
+    </p>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}">
+</script>
+
+{% endblock %}

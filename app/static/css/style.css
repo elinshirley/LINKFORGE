@@ -1,0 +1,90 @@
+
+/* LINKFORGE DASHBOARD */
+
+.dashboard-section {
+    min-height: 85vh;
+    padding: 55px 0;
+    background: #f7f8fc;
+}
+
+.dashboard-stat {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e8eaf2;
+    border-radius: 12px;
+}
+
+.dashboard-stat p {
+    color: #687386;
+    margin-bottom: 8px;
+}
+
+.dashboard-stat h2 {
+    font-weight: 800;
+    margin: 0;
+}
+
+.dashboard-panel {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e8eaf2;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(32, 35, 70, 0.04);
+}
+
+.dashboard-panel thead th {
+    color: #687386;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.original-url-cell {
+    max-width: 230px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-panel .table td {
+    font-size: 13px;
+}
+
+.dashboard-panel .btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .dashboard-section {
+        padding: 35px 0;
+    }
+
+    .dashboard-panel {
+        padding: 15px;
+    }
+}
+
+/* QR CODE GENERATOR */
+
+.qr-preview-container {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e8eaf2;
+    border-radius: 12px;
+}
+
+.qr-preview-container img {
+    width: 230px;
+    height: 230px;
+    object-fit: contain;
+}
+
+#downloadQrBtn {
+    background: #6846e8;
+    border-color: #6846e8;
+}
+
+#downloadQrBtn:hover {
+    background: #5030c9;
+    border-color: #5030c9;
+}

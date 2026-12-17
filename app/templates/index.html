@@ -1,0 +1,144 @@
+
+{% extends "base.html" %}
+
+{% block title %}LINKFORGE | Smart URL Shortener{% endblock %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="/">
+            LINK<span class="brand-accent">FORGE</span>
+        </a>
+
+        <div class="ms-auto">
+            <a href="#features" class="nav-link d-inline-block me-3">Features</a>
+            <a href="/dashboard" class="nav-link d-inline-block me-3">Dashboard</a>
+            <a href="#shorten" class="btn btn-dark px-4">Get Started</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container text-center">
+
+        <span class="hero-label">SMART URL MANAGEMENT PLATFORM</span>
+
+        <h1 class="hero-title mt-4">
+            Shorten Links.<br>
+            <span class="brand-accent">Amplify Your Reach.</span>
+        </h1>
+
+        <p class="hero-description mt-3">
+            Transform long URLs into short, shareable links.
+            Manage and track your links with LINKFORGE.
+        </p>
+
+        <div class="shortener-card mx-auto mt-5" id="shorten">
+
+            <label for="urlInput" class="form-label text-start w-100 fw-semibold">
+                Enter your long URL
+            </label>
+
+            <div class="input-group">
+                <input
+                    type="url"
+                    id="urlInput"
+                    class="form-control"
+                    placeholder="https://example.com/your-long-url"
+                    required
+                >
+
+                <button class="btn btn-primary px-4"
+                        id="shortenBtn"
+                        type="button">
+                    Shorten URL
+                </button>
+            </div>
+
+            <div class="mt-3 text-start">
+                <label for="customAlias" class="form-label fw-semibold">
+                    Custom Alias (Optional)
+                </label>
+
+                <div class="input-group">
+                    <span class="input-group-text">/</span>
+                    <input
+                        type="text"
+                        id="customAlias"
+                        class="form-control"
+                        placeholder="my-custom-link"
+                        minlength="3"
+                        maxlength="16"
+                        pattern="[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*"
+                        title="Use 3–16 letters, numbers or hyphens."
+                    >
+                </div>
+
+                <small class="text-secondary">
+                    Leave empty to generate a random short link.
+                    Use 3–16 letters, numbers and hyphens.
+                </small>
+            </div>
+
+            <div id="message" class="mt-3 text-start"></div>
+
+            <div id="resultBox" class="result-box mt-3 d-none">
+                <p class="fw-semibold mb-2">Your shortened URL</p>
+
+                <div class="input-group">
+                    <input id="shortUrl" class="form-control" readonly>
+                    <button id="copyBtn" class="btn btn-dark" type="button">
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="features-section" id="features">
+    <div class="container text-center">
+
+        <h2 class="fw-bold">Everything you need for smarter links</h2>
+
+        <p class="text-secondary mt-2">
+            Powerful tools to simplify your link management.
+        </p>
+
+        <div class="row mt-5 g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h5>Quick URL Shortening</h5>
+                    <p>Create short and shareable links in seconds.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h5>Link Analytics</h5>
+                    <p>Track clicks and understand link performance.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h5>QR Code Generation</h5>
+                    <p>Make your shortened links easy to scan and share.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer class="footer text-center py-4">
+    <p class="mb-0">© 2026 LINKFORGE. Built for smarter connections.</p>
+</footer>
+
+{% endblock %}

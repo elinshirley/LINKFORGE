@@ -1,0 +1,185 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LINKFORGE{% endblock %}
+
+{% block content %}
+
+<nav class="navbar bg-white border-bottom py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="/">
+            LINK<span class="brand-accent">FORGE</span>
+        </a>
+
+        <a href="/" class="btn btn-outline-dark">Home</a>
+    </div>
+</nav>
+
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h1 class="fw-bold">Link Management</h1>
+                <p class="text-secondary mb-0">
+                    Manage all your shortened URLs in one place.
+                </p>
+            </div>
+
+            <a href="/" class="btn btn-primary">
+                + Create New Link
+            </a>
+        </div>
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="dashboard-stat">
+                    <p>Total Links</p>
+                    <h2 id="totalLinks">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-stat">
+                    <p>Active Links</p>
+                    <h2 id="activeLinks">0</h2>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-stat">
+                    <p>Total Clicks</p>
+                    <h2 id="totalClicks">0</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-7">
+                    <input
+                        type="search"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Search short code or original URL..."
+                    >
+                </div>
+
+                <div class="col-md-3">
+                    <select id="statusFilter" class="form-select">
+                        <option value="all">All Links</option>
+                        <option value="active">Active Links</option>
+                        <option value="inactive">Inactive Links</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <button id="searchBtn" class="btn btn-dark w-100">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="dashboardMessage" class="mb-3"></div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Short Link</th>
+                            <th>Original URL</th>
+                            <th>Clicks</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="urlTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center py-4">
+                                Loading links...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                <span id="paginationInfo" class="text-secondary">
+                    Loading...
+                </span>
+
+                <div class="d-flex gap-2">
+                    <button id="previousBtn"
+                            class="btn btn-outline-dark btn-sm">
+                        Previous
+                    </button>
+
+                    <button id="nextBtn"
+                            class="btn btn-outline-dark btn-sm">
+                        Next
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+<!-- QR CODE MODAL -->
+<div class="modal fade" id="qrModal" tabindex="-1"
+     aria-labelledby="qrModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="qrModalLabel">
+                    LINKFORGE QR Code
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body text-center">
+
+                <p class="text-secondary">
+                    Scan this QR code to open your shortened link.
+                </p>
+
+                <div class="qr-preview-container">
+                    <img id="qrPreview"
+                         src=""
+                         alt="Generated QR Code"
+                         class="img-fluid">
+                </div>
+
+                <p id="qrShortUrl"
+                   class="small text-break mt-3"></p>
+
+                <a id="downloadQrBtn"
+                   href="#"
+                   class="btn btn-primary w-100 mt-2"
+                   download>
+                    Download QR Code (PNG)
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
